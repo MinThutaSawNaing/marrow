@@ -4,7 +4,7 @@
 
 <br/><br/>
 
-[![Download Windows Installer](https://img.shields.io/badge/Download-Windows_Installer_v2.0.0-C1FF72?style=for-the-badge&logo=windows&logoColor=1D1D1D&labelColor=1D1D1D)](https://github.com/MinThutaSawNaing/marrow/releases/latest)
+[![Download Windows MSIX](https://img.shields.io/badge/Download-Windows_MSIX_v2.0.0-C1FF72?style=for-the-badge&logo=windows&logoColor=1D1D1D&labelColor=1D1D1D)](https://github.com/MinThutaSawNaing/marrow/releases/latest)
 [![Engine](https://img.shields.io/badge/OCR_Engine-PP--OCRv6__medium-0097B2?style=for-the-badge&labelColor=1D1D1D)](https://github.com/MinThutaSawNaing/marrow/releases/latest)
 [![Native C++20](https://img.shields.io/badge/Stack-C++20_%C2%B7_Qt6_%C2%B7_ONNX-52BE23?style=for-the-badge&labelColor=1D1D1D)](#architecture)
 [![License](https://img.shields.io/badge/License-Apache_2.0-7ED957?style=for-the-badge&labelColor=1D1D1D)](LICENSE)
@@ -20,11 +20,11 @@ Built in native **C++20 + Qt6** with an in-process **PP-OCRv6_medium (ONNX Runti
 
 ## ⬇ Download
 
-Grab the standalone Windows installer (`x64`) directly from the **[Releases](https://github.com/MinThutaSawNaing/marrow/releases/latest)** tab — no Python, no CUDA setup, and no external dependencies required:
+Grab the standalone Windows MSIX package (`x64`) directly from the **[Releases](https://github.com/MinThutaSawNaing/marrow/releases/latest)** tab — no Python, no CUDA setup, and no external dependencies required:
 
 | Package | Platform | Includes | Link |
 | :--- | :--- | :--- | :--- |
-| **`Marrow_Setup_2.0.0.exe`** | Windows 10 / 11 (x64) | Native `Marrow.exe`, Qt6 runtime, ONNX Runtime, and bundled `PP-OCRv6_medium` models | [**Download Latest Release →**](https://github.com/MinThutaSawNaing/marrow/releases/latest) |
+| **`Marrow_2.0.0.0_x64.msix`** | Windows 10 / 11 (x64) | Native `Marrow.exe`, Qt6 runtime, ONNX Runtime, and bundled `PP-OCRv6_medium` models | [**Download Latest Release →**](https://github.com/MinThutaSawNaing/marrow/releases/latest) |
 
 ---
 
@@ -106,7 +106,7 @@ Marrow's interface and documentation follow a strict high-contrast 5-color syste
 - **Visual Studio 2022** (Desktop development with C++ / MSVC x64) + Windows 10/11 SDK
 - **CMake 3.21+**
 - **Qt 6.8+** (`msvc2022_64`, with `Qt6::CorePrivate` for `QZipReader`)
-- **Inno Setup 6** *(optional, only needed to build the Windows installer)*
+- **Windows 10/11 SDK** *(includes `makeappx.exe` & `signtool.exe` for MSIX packaging)*
 
 ### Build & Run
 ```powershell
@@ -117,10 +117,10 @@ powershell -ExecutionPolicy Bypass -File .\build.ps1
 .\build\Marrow.exe
 ```
 
-### Build the Windows Installer
+### Build the Windows MSIX Package
 ```powershell
-# Compiles Marrow.exe, stages Qt6 + ONNX Runtime + PP-OCRv6 models, and builds dist\Marrow_Setup_2.0.0.exe
-powershell -ExecutionPolicy Bypass -File .\package_installer.ps1
+# Compiles Marrow.exe, stages Qt6 + ONNX Runtime + PP-OCRv6 models, and builds dist\Marrow_2.0.0.0_x64.msix
+powershell -ExecutionPolicy Bypass -File .\package_msix.ps1
 ```
 
 ---

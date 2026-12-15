@@ -1,14 +1,37 @@
 $ErrorActionPreference = "Stop"
 
-$vsVars = "C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Auxiliary\Build\vcvars64.bat"
-$qtRoot = "C:\Qt\6.8.0\msvc2022_64"
+$vsVarsCandidates = @(
+    "C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Auxiliary\Build\vcvars64.bat",
+    "C:\Program Files\Microsoft Visual Studio\2022\Professional\VC\Auxiliary\Build\vcvars64.bat",
+    "C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Auxiliary\Build\vcvars64.bat",
+    "C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\VC\Auxiliary\Build\vcvars64.bat"
+)
+$vsVars = $vsVarsCandidates | Where-Object { Test-Path $_ } | Select-Object -First 1
+if (-not $vsVars) {
+    $vswhere = "C:\Program Files (x86)\Microsoft Visual Studio\Installer\vswhere.exe"
+    if (Test-Path $vswhere) {
+        $vsPaths = & $vswhere -all -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath
+        foreach ($p in $vsPaths) {
+            $cand = Join-Path $p "VC\Auxiliary\Build\vcvars64.bat"
+            if (Test-Path $cand) { $vsVars = $cand; break }
+        }
+    }
+}
+
+$qtRoot = Get-ChildItem -Path "C:\Qt" -Directory -ErrorAction SilentlyContinue |
+    Where-Object { $_.Name -match '^6\.' } |
+    Sort-Object Name -Descending |
+    ForEach-Object { Join-Path $_.FullName "msvc2022_64" } |
+    Where-Object { Test-Path $_ } |
+    Select-Object -First 1
+
 $buildDir = Join-Path $PSScriptRoot "build"
 
-if (-not (Test-Path $vsVars)) {
-    throw "Visual Studio 2022 vcvars64.bat not found at $vsVars"
+if (-not $vsVars) {
+    throw "Visual Studio vcvars64.bat not found."
 }
-if (-not (Test-Path $qtRoot)) {
-    throw "Qt 6.8.0 msvc2022_64 not found at $qtRoot"
+if (-not $qtRoot) {
+    throw "Qt 6 msvc2022_64 not found under C:\Qt"
 }
 
 $tempBat = Join-Path $env:TEMP "build_marrow.bat"
