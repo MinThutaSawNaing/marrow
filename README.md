@@ -4,6 +4,7 @@
 
 <br/><br/>
 
+[![Microsoft Store](https://img.shields.io/badge/Microsoft_Store-Official-C1FF72?style=for-the-badge&logo=microsoftstore&logoColor=1D1D1D&labelColor=1D1D1D)](https://apps.microsoft.com/detail/9N9P2N7BGJL1?hl=en-us&gl=MM&ocid=pdpsharez)
 [![Download Windows MSIX](https://img.shields.io/badge/Download-Windows_MSIX_v2.0.0-C1FF72?style=for-the-badge&logo=windows&logoColor=1D1D1D&labelColor=1D1D1D)](https://github.com/MinThutaSawNaing/marrow/releases/latest)
 [![Engine](https://img.shields.io/badge/OCR_Engine-PP--OCRv6__medium-0097B2?style=for-the-badge&labelColor=1D1D1D)](https://github.com/MinThutaSawNaing/marrow/releases/latest)
 [![Native C++20](https://img.shields.io/badge/Stack-C++20_%C2%B7_Qt6_%C2%B7_ONNX-52BE23?style=for-the-badge&labelColor=1D1D1D)](#architecture)
@@ -20,10 +21,11 @@ Built in native **C++20 + Qt6** with an in-process **PP-OCRv6_medium (ONNX Runti
 
 ## ⬇ Download
 
-Grab the standalone Windows MSIX package (`x64`) directly from the **[Releases](https://github.com/MinThutaSawNaing/marrow/releases/latest)** tab — no Python, no CUDA setup, and no external dependencies required:
+Install **Marrow** directly from the official **[Microsoft Store](https://apps.microsoft.com/detail/9N9P2N7BGJL1?hl=en-us&gl=MM&ocid=pdpsharez)** for automatic updates, or grab the standalone Windows MSIX package (`x64`) from the **[Releases](https://github.com/MinThutaSawNaing/marrow/releases/latest)** tab — no Python, no CUDA setup, and no external dependencies required:
 
 | Package | Platform | Includes | Link |
 | :--- | :--- | :--- | :--- |
+| **Microsoft Store (Official)** | Windows 10 / 11 (x64) | Official store listing with automatic updates, Qt6 runtime, ONNX Runtime, and bundled `PP-OCRv6_medium` models | [**Get it from Microsoft Store →**](https://apps.microsoft.com/detail/9N9P2N7BGJL1?hl=en-us&gl=MM&ocid=pdpsharez) |
 | **`Marrow_2.0.0.0_x64.msix`** | Windows 10 / 11 (x64) | Native `Marrow.exe`, Qt6 runtime, ONNX Runtime, and bundled `PP-OCRv6_medium` models | [**Download Latest Release →**](https://github.com/MinThutaSawNaing/marrow/releases/latest) |
 
 ---
